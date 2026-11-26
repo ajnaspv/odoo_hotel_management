@@ -2,13 +2,48 @@
 <odoo>
     <template id="report_hotel_management">
         <t t-call="web.html_container">
-            <t t-foreach="docs" t-as="o">
-                <t t-call="web.external_layout">
-                    <div class="page">
-                       <h2>Helloooo</h2>
+            <t t-call="web.external_layout">
+                <div class="page">
+                    <div class="oe_structure"/>
+                    <h2 class="text-center">Hotel Management Report</h2>
+                    <hr/>
+                    <div class="row mb-4">
+                        <div class="col-3">
+                            <strong>From:</strong>
+                            <span t-out="from_date"/>
+                        </div>
+                        <div class="col-3">
+                            <strong>To:</strong>
+                            <span t-out="to_date"/>
+                        </div>
                     </div>
-                </t>
+                    <table class="table table-bordered table-sm">
+                        <thead class="table-primary">
+                            <tr>
+                                <th class="text-end">SL/No</th>
+                                <th class="text-end">Guest Name</th>
+                                <th class="text-end">Check-in</th>
+                                <th class="text-end">Check-out</th>
+                                <th class="text-end">State</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <t t-foreach="docs" t-as="o">
+                                <tr>
+                                    <td t-out="o_index+1"/>
+                                    <td t-out="o.guest_id.name"/>
+                                    <td t-out="o.check_in_date"/>
+                                    <td t-out="o.check_out_date"/>
+                                    <td t-out="o.state"/>
+                                </tr>
+                            </t>
+                        </tbody>
+                    </table>
+                </div>
             </t>
         </t>
+
     </template>
 </odoo>
+
+

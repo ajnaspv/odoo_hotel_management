@@ -11,7 +11,7 @@
 
         <!--        Reporting Menu-->
         <menuitem id="report_menu" name="Hotel Management Report" sequence="2">
-            <menuitem id="menu_hotel_report_model" action="hotel_report_action" name="Hotel Management Report"/>
+            <menuitem id="hotel_report_wizard_model" action="hotel_report_wizard_action" name="Hotel Management Report"/>
         </menuitem>
 
         <!--        Configuration Menu-->

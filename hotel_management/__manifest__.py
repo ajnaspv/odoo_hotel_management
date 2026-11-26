@@ -30,6 +30,7 @@
         'data/ir_actions_data.xml',
         'reports/hotel_report_template.xml',
         'reports/hotel_report_views.xml',
+        'wizard/hotel_report_wizard_views.xml',
 
 
         'views/hotel_menus.xml',
