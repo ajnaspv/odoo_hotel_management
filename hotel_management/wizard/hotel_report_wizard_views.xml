@@ -10,11 +10,12 @@
                         <field name="from_date"/>
                         <field name="to_date"/>
                         <field name="guest_id"/>
+                        <field name="state"/>
                     </group>
                 </sheet>
                 <footer>
                     <button name="action_generate_report" type="object"
-                            string="Generate Report"
+                            string="Generate PDF Report"
                             class="btn-primary"/>
                 </footer>
             </form>
@@ -23,7 +24,7 @@
 
 <!--    Wizard Action-->
     <record id="hotel_report_wizard_action" model="ir.actions.act_window">
-        <field name="name">Hotel Report</field>
+        <field name="name">Hotel Management Report</field>
         <field name="res_model">hotel.report.wizard</field>
         <field name="view_mode">form</field>
         <field name="target">new</field>

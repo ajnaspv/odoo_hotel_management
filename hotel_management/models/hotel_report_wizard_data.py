@@ -10,6 +10,8 @@ class TaskWizardReport(models.AbstractModel):
     )
     @api.model
     def _get_report_values(self, docids, data=None):
+        """ Get report values from data
+        Call report action with passing values from data"""
         task_ids = data.get('task_ids', []) if data else []
         tasks = self.env['hotel.accommodation'].browse(task_ids)
         return {
@@ -18,5 +20,6 @@ class TaskWizardReport(models.AbstractModel):
             'docs': tasks,
             'from_date': data.get('from_date', '') if data else '',
             'to_date': data.get('to_date', '') if data else '',
-            # 'project_name': data.get('project_name', 'All Projects') if data else 'All Projects',
+            'guest_name': data.get('guest_name') if data else '',
+            'results': data.get('results'),
         }
