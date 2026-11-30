@@ -14,9 +14,12 @@
                     </group>
                 </sheet>
                 <footer>
-                    <button name="action_generate_report" type="object"
+                    <button name="action_generate_pdf_report" type="object"
                             string="Generate PDF Report"
                             class="btn-primary"/>
+                    <button name="action_generate_xlsx_report" type="object"
+                            string="Generate XLSX Report"
+                            class="btn-success"/>
                 </footer>
             </form>
         </field>
@@ -27,6 +30,6 @@
         <field name="name">Hotel Management Report</field>
         <field name="res_model">hotel.report.wizard</field>
         <field name="view_mode">form</field>
-        <field name="target">new</field>
+<!--        <field name="target">new</field>-->
     </record>
 </odoo>
