@@ -28,6 +28,13 @@
         'views/res_partner_views.xml',
         'data/mail_template.xml',
         'data/ir_actions_data.xml',
+<<<<<<< HEAD
+=======
+        'reports/hotel_report_template.xml',
+        'reports/hotel_report_views.xml',
+        'wizard/hotel_report_wizard_views.xml',
+
+>>>>>>> dev
 
         'views/hotel_menus.xml',
     ]

@@ -7,7 +7,11 @@
         <field name="name">Create Food Product</field>
         <field name="model_id" ref="model_hotel_foods"/>
         <field name="state">code</field>
+<<<<<<< HEAD
         <field name="code">create_food_product()</field>
+=======
+        <field name="code">records.create_food_product()</field>
+>>>>>>> dev
     </record>
      <!-- Automated Action: Trigger on Food Created -->
     <record id="automated_action_create_food_product" model="base.automation">
