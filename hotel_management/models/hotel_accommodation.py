@@ -110,6 +110,7 @@ class HotelAccommodation(models.Model):
         return the invoice"""
         self.state = 'check_out'
         self.check_out_date = datetime.now()
+        self.expected_date = self.check_out_date.date()
         self.room_id.state = 'available'
         if (self.check_out_date.date() - self.check_in_date.date()).days == 0:
             total_days=1

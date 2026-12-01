@@ -9,10 +9,6 @@
             <menuitem id="menu_hotel_res_partner_model" action="hotel_res_partner_action" name="Hotel Guests"/>
         </menuitem>
 
-<<<<<<< HEAD
-        <!--        Configuration Menu-->
-        <menuitem id="configuration_menu" name="Configuration">
-=======
         <!--        Reporting Menu-->
         <menuitem id="report_menu" name="Hotel Management Report" sequence="2">
             <menuitem id="hotel_report_wizard_model" action="hotel_report_wizard_action" name="Hotel Management Report"/>
@@ -20,7 +16,6 @@
 
         <!--        Configuration Menu-->
         <menuitem id="configuration_menu" name="Configuration" sequence="3">
->>>>>>> dev
             <menuitem id="menu_hotel_rooms_model" action="hotel_rooms_action" name="Rooms"/>
             <menuitem id="menu_hotel_facilities_model" action="hotel_facilities_action" name="Hotel Facilities"/>
             <menuitem id="menu_hotel_rooms_facilities_model" action="hotel_rooms_facilities_action" name="Room Facilities"/>

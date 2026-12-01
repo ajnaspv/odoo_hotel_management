@@ -20,12 +20,8 @@ access_hotel_food_order_lines_model_receptionist,access_hotel_food_order_lines_m
 access_hotel_food_order_quantity_wizard_model_manager,access_hotel_food_order_quantity_wizard_model_manager,hotel.food.order.quantity.wizard,group_hotel_management_manager,crud,"[('company_id', 'in', company_ids)]"
 access_hotel_food_order_quantity_wizard_model_receptionist,access_hotel_food_order_quantity_wizard_model_receptionist,hotel.food.order.quantity.wizard,group_hotel_management_receptionist,cru,"[('company_id', 'in', company_ids)]"
 access_hotel_payments_manager,access_hotel_payments_manager,hotel.payments,group_hotel_management_manager,crud,"[('company_id', 'in', company_ids)]"
-<<<<<<< HEAD
-access_hotel_payments_receptionist,access_hotel_payments_receptionist,hotel.payments,group_hotel_management_receptionist,cru,"[('company_id', 'in', company_ids)]"
-=======
 access_hotel_payments_receptionist,access_hotel_payments_receptionist,hotel.payments,group_hotel_management_receptionist,cru,"[('company_id', 'in', company_ids)]"
 access_hotel_report_manager,access_hotel_report_manager,hotel.report.wizard,group_hotel_management_manager,crud,"[('company_id', 'in', company_ids)]"
 access_hotel_report_receptionist,access_hotel_report_receptionist,hotel.report.wizard,group_hotel_management_receptionist,cru,"[('company_id', 'in', company_ids)]"
 access_hotel_report_data_manager,access_hotel_report_data_manager,report.hotel_management.report_hotel_management,group_hotel_management_manager,crud,"[('company_id', 'in', company_ids)]"
 access_hotel_report_data_receptionist,access_hotel_report_data_receptionist,report.hotel_management.report_hotel_management,group_hotel_management_receptionist,cru,"[('company_id', 'in', company_ids)]"
->>>>>>> dev
