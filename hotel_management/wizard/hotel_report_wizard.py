@@ -1,9 +1,12 @@
 import io
 import json
 from dateutil.rrule import rrule, DAILY
+
+from odoo.orm import query
 from odoo.tools import date_utils, json_default
 from odoo import fields, models, api
 from odoo.exceptions import ValidationError
+from datetime import datetime
 from datetime import datetime, date
 try:
     from odoo.tools.misc import xlsxwriter
@@ -19,7 +22,7 @@ class HotelReportWizard(models.TransientModel):
     )
     from_date = fields.Date(string="From Date")
     to_date = fields.Date(string="To Date")
-    guest_id = fields.Many2one('res.partner',string="Guest")
+    guest_ids = fields.Many2many('res.partner',string="Guest")
     state = fields.Selection([
         ('draft', 'Draft'),
         ('check_in', 'Check-In'),
@@ -27,17 +30,17 @@ class HotelReportWizard(models.TransientModel):
         ('cancelled', 'Cancelled'),
     ])
 
-    def action_generate_pdf_report(self):
-        """ Generate report button action
-        Fetch datas from database and pass to abstract model"""
+    def sql_query(self):
+        """handle the query creation based on conditions
+        execute query and return data"""
         query = """SELECT hotel_accommodation.guest_id,
-                          hotel_accommodation.check_in_date,
-                          hotel_accommodation.check_out_date,
-                          hotel_accommodation.state,
-                          res_partner.name
-                   FROM hotel_accommodation
-                            JOIN res_partner ON hotel_accommodation.guest_id = res_partner.id WHERE 1=1
-                """
+                              hotel_accommodation.check_in_date,
+                              hotel_accommodation.check_out_date,
+                              hotel_accommodation.state,
+                              res_partner.name
+                       FROM hotel_accommodation
+                                JOIN res_partner ON hotel_accommodation.guest_id = res_partner.id
+                       WHERE 1 = 1"""
         params = []
         if self.from_date:
             query += """ AND hotel_accommodation.check_in_date >= %s"""
@@ -45,9 +48,12 @@ class HotelReportWizard(models.TransientModel):
         if self.to_date:
             query += """ AND hotel_accommodation.check_in_date <= %s"""
             params.append(self.to_date)
-        if self.guest_id:
-            query += """ AND hotel_accommodation.guest_id = %s"""
-            params.append(self.guest_id.id)
+        if self.guest_ids:
+            param=[]
+            query += """ AND hotel_accommodation.guest_id in %s"""
+            for guest in self.guest_ids:
+                param.append(guest.id)
+            params.append(tuple(param))
         if self.state:
             query += """ AND hotel_accommodation.state in (%s)"""
             params.append(self.state)
@@ -55,23 +61,31 @@ class HotelReportWizard(models.TransientModel):
             if self.from_date > self.to_date:
                 raise ValidationError('From Date must be earlier than To Date.')
 
-        self.env.cr.execute(query,params)
+        self.env.cr.execute(query, params)
         results = self.env.cr.dictfetchall()
+        return results
 
-        tasks = self.env['hotel.accommodation'].search([
-            ('guest_id', '=', self.guest_id)
-        ])
+    def action_generate_pdf_report(self):
+        """ Generate report button action
+        Fetch datas from database and pass to abstract model"""
+        guest_name = ''
+        if (len(self.guest_ids))==1:
+            guest_name=self.guest_ids.name
         data = {
             'from_date': str(self.from_date),
             'to_date': str(self.to_date),
             'state': self.state,
-            'task_ids': tasks.ids,
-            'guest_name': self.guest_id.name,
-            'results': results
+            'guest_name': guest_name,
+            'results': self.sql_query()
         }
         return self.env.ref('hotel_management.hotel_report_action').report_action(None, data=data)
 
     def action_generate_xlsx_report(self):
+        """ Generate xlsx report button action
+               call the xlsx report action"""
+        guest_name = ''
+        if (len(self.guest_ids))==1:
+            guest_name=self.guest_ids.name
         if self.from_date and self.to_date:
             if self.from_date > self.to_date:
                 raise ValidationError('From Date must be earlier than To Date.')
@@ -79,8 +93,10 @@ class HotelReportWizard(models.TransientModel):
         data = {
             'from_date': str(self.from_date),
             'to_date': str(self.to_date),
+            'guest_ids': self.guest_ids,
+            'guest_name': guest_name,
             'state': self.state,
-            'guest_name': self.guest_id.name,
+            'docs': self.sql_query(),
         }
         return {
             'type': 'ir.actions.report',
@@ -93,40 +109,61 @@ class HotelReportWizard(models.TransientModel):
         }
 
     def get_xlsx_report(self, data, response):
-        query = """SELECT hotel_accommodation.guest_id,
-                          hotel_accommodation.check_in_date,
-                          hotel_accommodation.check_out_date,
-                          hotel_accommodation.state,
-                          res_partner.name
-                   FROM hotel_accommodation
-                            JOIN res_partner ON hotel_accommodation.guest_id = res_partner.id \
-                   WHERE 1 = 1
-                """
-        params = []
-        if self.from_date:
-            query += """ AND hotel_accommodation.check_in_date >= %s"""
-            params.append(self.from_date)
-        if self.to_date:
-            query += """ AND hotel_accommodation.check_in_date <= %s"""
-            params.append(self.to_date)
-        if self.guest_id:
-            query += """ AND hotel_accommodation.guest_id = %s"""
-            params.append(self.guest_id.id)
-        if self.state:
-            query += """ AND hotel_accommodation.state in (%s)"""
-            params.append(self.state)
-        if self.from_date and self.to_date:
-            if self.from_date > self.to_date:
-                raise ValidationError('From Date must be earlier than To Date.')
-
-        self.env.cr.execute(query, params)
-        docs = self.env.cr.dictfetchall()
+        """Creating xlsx report
+        fetch data from db, write values into xlsx sheet
+        generate xlsx report
+        """
+        docs = data['docs']
+        sl_no=0
         output = io.BytesIO()
         workbook = xlsxwriter.Workbook(output, {'in_memory': True})
         sheet = workbook.add_worksheet('docs')
+        left_cell_format = workbook.add_format(
+            {'font_size': 12, 'align': 'left'})
+        right_cell_format = workbook.add_format(
+            {'font_size': 12, 'align': 'right'})
         head = workbook.add_format(
-            {'bold': True, 'font_size': 24, 'align': 'center'})
-        sheet.merge_range('C3:K5', 'Hotel Management Report', head)
+            {'bold': True, 'font_size': 18, 'align': 'center'})
+        headings = workbook.add_format(
+            {'bold': True, 'font_size': '11px', 'align': 'left', 'font_color': '#000000'})
+        sheet.merge_range('C2:G3', 'Hotel Management Report', head)
+        sheet.set_column('C:C', 10,headings)
+        sheet.set_column('D:E', 30,headings)
+        sheet.set_column('F:G', 30,headings)
+        sheet.set_column('H:I', 30,headings)
+        sheet.set_column('J:J', 10,headings)
+        row=6
+        col=2
+        if data['from_date'] != 'False':
+            sheet.write(row - 2, col + 2, 'Report From: ' + data['from_date'],headings)
+        if data['to_date'] != 'False':
+            sheet.write(row - 2, col + 3, 'Report Till: ' + data['to_date'],headings)
+        if (data['guest_name']) != '':
+            sheet.write(row - 2, col + 1, 'Guest Name: ' + data['guest_name'],headings)
+
+        sheet.write(row,col,'SL/No')
+        sheet.write(row, col+1, 'Guest Name')
+        sheet.write(row, col+2, 'State')
+        sheet.write(row, col+3, 'Check In Date & Time')
+        sheet.write(row, col+4, 'Check Out Date & Time')
+
+        for doc in docs:
+            sl_no+=1
+            row+=1
+            if doc['check_in_date']:
+                check_in_date=str(doc['check_in_date'])
+            else:
+                check_in_date=''
+            if doc['check_out_date']:
+                check_out_date=str(doc['check_out_date'])
+            else:
+                check_out_date=''
+
+            sheet.write(row, col, sl_no,left_cell_format)
+            sheet.write(row, col + 1, doc['name'],left_cell_format)
+            sheet.write(row, col + 2, doc['state'], left_cell_format)
+            sheet.write(row, col + 3, check_in_date,right_cell_format)
+            sheet.write(row, col + 4, check_out_date,right_cell_format)
 
         workbook.close()
         output.seek(0)
