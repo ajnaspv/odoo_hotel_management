@@ -23,24 +23,28 @@ class HotelReportWizard(models.TransientModel):
     from_date = fields.Date(string="From Date")
     to_date = fields.Date(string="To Date")
     guest_ids = fields.Many2many('res.partner',string="Guest")
-    state = fields.Selection([
-        ('draft', 'Draft'),
-        ('check_in', 'Check-In'),
-        ('check_out', 'Check-Out'),
-        ('cancelled', 'Cancelled'),
-    ])
+    accommodation_ids = fields.Many2many('hotel.accommodation',string="Accommodation")
+    field_id = fields.Integer( compute='_compute_field_id', store=True)
+    state_ids = fields.Many2many('ir.model.fields.selection',string="State",domain="[('field_id', '=', field_id)]")
+
+    def _compute_field_id(self):
+        result = self.env["ir.model.fields"].search([
+            ('model', '=', 'hotel.accommodation'),
+            ('name', 'in', 'state')
+        ])
+        self.field_id = result.id
 
     def sql_query(self):
         """handle the query creation based on conditions
         execute query and return data"""
         query = """SELECT hotel_accommodation.guest_id,
-                              hotel_accommodation.check_in_date,
-                              hotel_accommodation.check_out_date,
-                              hotel_accommodation.state,
-                              res_partner.name
-                       FROM hotel_accommodation
-                                JOIN res_partner ON hotel_accommodation.guest_id = res_partner.id
-                       WHERE 1 = 1"""
+                          hotel_accommodation.check_in_date,
+                          hotel_accommodation.check_out_date,
+                          hotel_accommodation.state,
+                          res_partner.name
+                   FROM hotel_accommodation
+                            JOIN res_partner ON hotel_accommodation.guest_id = res_partner.id
+                   WHERE 1 = 1"""
         params = []
         if self.from_date:
             query += """ AND hotel_accommodation.check_in_date >= %s"""
@@ -49,14 +53,17 @@ class HotelReportWizard(models.TransientModel):
             query += """ AND hotel_accommodation.check_in_date <= %s"""
             params.append(self.to_date)
         if self.guest_ids:
-            param=[]
+            guest_param=[]
             query += """ AND hotel_accommodation.guest_id in %s"""
             for guest in self.guest_ids:
-                param.append(guest.id)
-            params.append(tuple(param))
-        if self.state:
-            query += """ AND hotel_accommodation.state in (%s)"""
-            params.append(self.state)
+                guest_param.append(guest.id)
+            params.append(tuple(guest_param))
+        if self.state_ids:
+            state_param = []
+            query += """ AND hotel_accommodation.state in %s"""
+            for state in self.state_ids:
+                state_param.append(state.value)
+            params.append(tuple(state_param))
         if self.from_date and self.to_date:
             if self.from_date > self.to_date:
                 raise ValidationError('From Date must be earlier than To Date.')
@@ -74,7 +81,6 @@ class HotelReportWizard(models.TransientModel):
         data = {
             'from_date': str(self.from_date),
             'to_date': str(self.to_date),
-            'state': self.state,
             'guest_name': guest_name,
             'results': self.sql_query()
         }
@@ -95,7 +101,6 @@ class HotelReportWizard(models.TransientModel):
             'to_date': str(self.to_date),
             'guest_ids': self.guest_ids,
             'guest_name': guest_name,
-            'state': self.state,
             'docs': self.sql_query(),
         }
         return {

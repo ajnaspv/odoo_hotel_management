@@ -21,6 +21,7 @@
             <menuitem id="menu_hotel_rooms_facilities_model" action="hotel_rooms_facilities_action" name="Room Facilities"/>
             <menuitem id="menu_hotel_foods_model" action="hotel_foods_action" name="Food Items"/>
             <menuitem id="menu_hotel_foods_category_model" action="hotel_foods_category_action" name="Food Category"/>
+
         </menuitem>
 
     </menuitem>
