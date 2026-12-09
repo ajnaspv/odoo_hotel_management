@@ -8,7 +8,7 @@
                     <div class="card shadow rounded-3 border-0">
                         <div class="card-body p-4">
                             <h3 class="mb-4 text-center">Hotel Booking</h3>
-                            <form action="/website/customer/create" method="post">
+                            <form action="/website/customer/create" method="post" class="o_mark_required" data-mark="*">
                                 <div class="mb-3">
                                     <label class="form-label">Room Type</label>
                                     <select name="room_type" class="form-control">
@@ -63,6 +63,7 @@
                                     </select>
                                 </div>
                                 <div class="mb-3">
+                                    <span class="s_website_form_mark"> *</span>
                                     <label class="form-label">Check In Date</label>
                                     <input type="date" name="check_in" class="form-control"/>
                                 </div>
@@ -72,9 +73,11 @@
                                 </div>
                                 <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
                                 <div class="d-grid">
+                                    <span id="s_website_form_result"> </span>
                                     <button type="submit" class="btn btn-primary">Confirm Booking</button>
                                 </div>
                             </form>
+                            
                         </div>
                     </div>
                 </div>
