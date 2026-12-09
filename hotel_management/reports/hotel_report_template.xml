@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="report_hotel_management">
+        <t t-call="web.html_container">
+            <t t-call="web.external_layout">
+                <div class="page">
+                    <div class="oe_structure"/>
+                    <h2 class="text-center">Hotel Management Report</h2>
+                    <hr/>
+                    <div class="row mb-4">
+                        <div class="col-3" t-if="from_date != 'False'">
+                            <strong>Report From:</strong>
+                            <span t-out="from_date"/>
+                        </div>
+                        <div class="col-3" t-if="to_date != 'False'">
+                            <strong>Report Till:</strong>
+                            <span t-out="to_date"/>
+                        </div>
+                        <div class="col-3" t-if="guest_name">
+                            <strong>Guest:</strong>
+                            <span t-out="guest_name"/>
+                        </div>
+                    </div>
+                    <table class="table table-bordered table-sm">
+                        <thead class="table-primary">
+                            <tr>
+                                <th style="text-align:center" class="text-end">SL/No</th>
+                                <th class="text-end">Guest Name</th>
+                                <th class="text-end">Check In Date &amp; Time</th>
+                                <th class="text-end">Check Out Date &amp; Time</th>
+                                <th class="text-end">State</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <t t-foreach="results" t-as="o">
+                                <tr>
+                                    <td t-out="o_index+1"/>
+                                    <td t-out="o['name']"/>
+                                    <td t-if="o['check_in_date'] == None">
+                                        Not Available
+                                    </td>
+                                    <td t-else="">
+                                        <t t-out="o['check_in_date']"></t>
+                                    </td>
+                                    <td t-if="o['check_out_date'] == None">
+                                        Not Available
+                                    </td>
+                                    <td t-else="">
+                                        <t t-out="o['check_out_date']"></t>
+                                    </td>
+                                    <td t-out="o['state']"/>
+                                </tr>
+                            </t>
+                        </tbody>
+                    </table>
+                </div>
+            </t>
+        </t>
+
+    </template>
+</odoo>
+
+

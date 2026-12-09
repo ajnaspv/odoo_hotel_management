@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Customer Create Form Template -->
+    <template id="hotel_management.hotel_booking_form_template" name="Hotel Booking Form">
+        <section class="container py-5">
+            <div class="row justify-content-center">
+                <div class="col-md-6 col-lg-9">
+                    <div class="card shadow rounded-3 border-0">
+                        <div class="card-body p-4">
+                            <h3 class="mb-4 text-center">Hotel Booking</h3>
+                            <form action="/website/customer/create" method="post">
+                                <div class="mb-3">
+                                    <label class="form-label">Room Type</label>
+                                    <select name="room_type" class="form-control">
+                                        <option value="">Select Room Type</option>
+                                        <option value="single">Single</option>
+                                        <option value="double">Double</option>
+                                        <option value="dormitory">Dormitory</option>
+                                    </select>
+                                </div>
+                                <!-- Load jQuery and Select2 via CDN to bypass Odoo 20 missing asset issues -->
+                                <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+                                <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css"
+                                      rel="stylesheet"/>
+                                <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+                                <!-- Tags Dropdown (Select2 Native Pills) -->
+                                <div class="mb-3 s_website_form_field s_website_form_custom" data-type="many2many"
+                                     data-name="Tag">
+                                    <label class="s_website_form_label" for="facility_select">
+                                        <span class="form-label">Facilities</span>
+                                    </label>
+                                    <select id="facility_select" class="form-control"
+                                            name="facility_select" multiple="multiple">
+                                        <t t-foreach="request.env['hotel.rooms.facilities'].sudo().search([])"
+                                           t-as="facility">
+                                            <option t-att-value="facility.id" t-out="facility.name"></option>
+                                        </t>
+                                    </select>
+                                </div>
+                                <!-- Initialize Select2 -->
+                                <script type="text/javascript">
+                                    $(document).ready(function() {
+                                    $('#facility_select').select2({
+                                    placeholder: "Select Facilities",
+                                    width: '100%',
+                                    });
+                                    });
+                                </script>
+                                <style>
+                                    ::placeholder{
+                                    color:#212529;;
+                                    }
+                                </style>
+                                <div class="mb-3">
+                                    <label class="form-label">Room</label>
+                                    <select id="room_id" class="form-control"
+                                            name="room_id">
+                                        <option value="">Select Room</option>
+                                        <t t-foreach="request.env['hotel.rooms'].sudo().search([('bed_type', '=', room_type), ('facilities_id', '=', facility_select), ('state', '=', 'available')] if room_type and facility_select else [('bed_type', '=', room_type), ('state', '=', 'available')] if room_type else [('facilities_id', '=', facility_select), ('state', '=', 'available')] if facility_select else [('state', '=', 'available')])"
+                                           t-as="room">
+                                            <option t-att-value="room.id" t-out="room.room_number"></option>
+                                        </t>
+                                    </select>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">Check In Date</label>
+                                    <input type="date" name="check_in" class="form-control"/>
+                                </div>
+                                <div class="mb-4">
+                                    <label class="form-label">Expected Days to Stay</label>
+                                    <input type="number" name="expected_days" class="form-control"/>
+                                </div>
+                                <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                                <div class="d-grid">
+                                    <button type="submit" class="btn btn-primary">Confirm Booking</button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </template>
+    <!-- Success Page -->
+    <template id="hotel_management.hotel_success_form_template" name="Customer Created">
+        <t t-call="website.layout">
+            <div id="hotel_management.wrap" class="oe_structure oe_empty">
+                <section class="s_text_block pt80 pb80" data-snippet="s_text_block" data-name="Thank You Section">
+                    <div class="container s_allow_columns">
+                        <div class="row">
+                            <div class="col-lg-12" style="text-align: center;">
+                                <i class="oi oi-filled oi-2x mb-3 rounded-circle text-bg-success" data-icon="send"
+                                   role="presentation"/>
+                                <h1 class="fw-bolder">Successful</h1>
+                                <p class="lead">Your booking has been created.<br/>We are waiting for your check in.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </t>
+    </template>
+</odoo>

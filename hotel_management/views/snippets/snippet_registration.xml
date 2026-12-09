@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <template id="category_hotel_snippet" inherit_id="website.snippets" name="Category Hotel Snippet">
+        <xpath expr="//snippets[@id='snippet_groups']/*[1]" position="before">
+            <t snippet-group="hotel_snippet" t-snippet="website.s_snippet_group" string="Hotel Snippets"/>
+        </xpath>
+        <xpath expr="//snippets[@id='snippet_structure']/*[1]" position="before">
+            <t t-snippet="hotel_management.hotel_banner_snippet_template" string="Hotel Banner" group="hotel_snippet"/>
+        </xpath>
+        <xpath expr="//snippets[@id='snippet_structure']/*[1]" position="before">
+            <t t-snippet="hotel_management.hotel_booking_form_template" string="Hotel Booking" group="hotel_snippet"/>
+        </xpath>
+    </template>
+</odoo>
