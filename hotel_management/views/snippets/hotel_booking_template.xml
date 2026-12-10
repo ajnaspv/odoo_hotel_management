@@ -1,6 +1,21 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
     <!-- Customer Create Form Template -->
+    <template id="dynamic_room_select_field" name="Dynamic Select Field">
+        <div class="mb-3 s_dynamic_select"
+             t-att-data-source="source"
+             t-att-data-parent="parent_selector"
+             t-att-data-placeholder="placeholder or 'Select Room'">
+            <label class="form-label" t-att-for="name">
+                <t t-out="label"/>
+            </label>
+            <select class="form-select" t-att-name="name" t-att-id="name" disabled="disabled">
+                <option value="">
+                    <t t-out="placeholder or 'Select Room'"/>
+                </option>
+            </select>
+        </div>
+    </template>
     <template id="hotel_management.hotel_booking_form_template" name="Hotel Booking Form">
         <section class="container py-5">
             <div class="row justify-content-center">
@@ -8,11 +23,29 @@
                     <div class="card shadow rounded-3 border-0">
                         <div class="card-body p-4">
                             <h3 class="mb-4 text-center">Hotel Booking</h3>
-                            <form action="/website/customer/create" method="post" class="o_mark_required" data-mark="*">
+                            <form action="/website/hotelbooking/create" method="post" class="o_mark_required"
+                                  data-mark="*">
+                                <div class="mb-3">
+                                    <label class="form-label" for="facility_id">Facility</label>
+                                    <select class="form-select" name="facility_id" id="facility_id">
+                                        <option value="">Select a Facility</option>
+                                        <t t-foreach="facilities" t-as="facility">
+                                            <option t-att-value="facility.id">
+                                                <t t-out="facility.name"/>
+                                            </option>
+                                        </t>
+                                    </select>
+                                </div>
+                                <t t-call="hotel_management.dynamic_room_select_field">
+                                    <t t-set="name" t-value="'room_number'"/>
+                                    <t t-set="label" t-value="'Room'"/>
+                                    <t t-set="source" t-value="'room'"/>
+                                    <t t-set="parent_selector" t-value="'#facility_id'"/>
+                                    <t t-set="placeholder" t-value="'Select a Room'"/>
+                                </t>
                                 <div class="mb-3">
                                     <label class="form-label">Room Type</label>
                                     <select name="room_type" class="form-control">
-                                        <option value="">Select Room Type</option>
                                         <option value="single">Single</option>
                                         <option value="double">Double</option>
                                         <option value="dormitory">Dormitory</option>
@@ -30,7 +63,7 @@
                                         <span class="form-label">Facilities</span>
                                     </label>
                                     <select id="facility_select" class="form-control"
-                                            name="facility_select" multiple="multiple">
+                                            name="facility_select" multiple="multiple" t-on-change="functionToBeCalled">
                                         <t t-foreach="request.env['hotel.rooms.facilities'].sudo().search([])"
                                            t-as="facility">
                                             <option t-att-value="facility.id" t-out="facility.name"></option>
@@ -56,16 +89,16 @@
                                     <select id="room_id" class="form-control"
                                             name="room_id">
                                         <option value="">Select Room</option>
-                                        <t t-foreach="request.env['hotel.rooms'].sudo().search([('bed_type', '=', room_type), ('facilities_id', '=', facility_select), ('state', '=', 'available')] if room_type and facility_select else [('bed_type', '=', room_type), ('state', '=', 'available')] if room_type else [('facilities_id', '=', facility_select), ('state', '=', 'available')] if facility_select else [('state', '=', 'available')])"
+                                        <t t-foreach="request.env['hotel.rooms'].sudo().search([('state', '=', 'available')])"
                                            t-as="room">
                                             <option t-att-value="room.id" t-out="room.room_number"></option>
                                         </t>
                                     </select>
                                 </div>
                                 <div class="mb-3">
-                                    <span class="s_website_form_mark"> *</span>
                                     <label class="form-label">Check In Date</label>
-                                    <input type="date" name="check_in" class="form-control"/>
+                                    <span class="s_website_form_mark">*</span>
+                                    <input type="date" name="check_in" class="form-control" required=""/>
                                 </div>
                                 <div class="mb-4">
                                     <label class="form-label">Expected Days to Stay</label>
@@ -73,11 +106,10 @@
                                 </div>
                                 <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
                                 <div class="d-grid">
-                                    <span id="s_website_form_result"> </span>
+                                    <span id="s_website_form_result"></span>
                                     <button type="submit" class="btn btn-primary">Confirm Booking</button>
                                 </div>
                             </form>
-                            
                         </div>
                     </div>
                 </div>

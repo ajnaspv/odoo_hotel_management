@@ -1,6 +1,6 @@
 {
     'name': "Hotel management",
-    'depends': ['base', 'mail', 'account', 'base_automation','website'],
+    'depends': ['base', 'mail', 'account', 'base_automation', 'website'],
     'application': True,
     'version': '20.0.1.0.0',
     'author': "Ajnas P V",
@@ -40,6 +40,10 @@
     'assets': {
         'web.assets_backend': [
             'hotel_management/static/src/js/action_manager.js',
+        ],
+        'web.assets_frontend': [
+            'hotel_management/static/src/interactions/dynamic_select.js',
+            'hotel_management/static/src/scss/dynamic_select.scss',
         ],
     },
 }

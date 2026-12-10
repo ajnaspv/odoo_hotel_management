@@ -6,6 +6,16 @@ from odoo.http.stream import content_disposition
 
 from odoo.tools import html_escape
 
+DYNAMIC_SOURCES = {
+    'states': {
+        'model': 'hotel.rooms',
+        'parent_field': 'facility_id',
+        'label_field': 'name',
+        'order': 'name',
+        'limit': 200,
+    },
+}
+
 class XLSXReportController(http.Controller):
     """Xlsx Report controller"""
     @http.route('/xlsx_reports', type='http', auth='user', methods=['POST'],
@@ -38,10 +48,32 @@ class XLSXReportController(http.Controller):
 
 
 class WebsiteHotelBookingForm(http.Controller):
-    @http.route(['/website/customer/form'], type='http', auth="public", website=True)
+    @http.route(['/website/hotelbooking/form'], type='http', auth="public", website=True)
     def customer_form(self, **kw):
-        return request.render('hotel_management.hotel_booking_form_template')
-    @http.route(['/website/customer/create'], type='http', auth="public", methods=['POST'], website=True, csrf=False)
+        facilities = request.env['hotel.rooms.facilities'].sudo().search([])
+        return request.render('hotel_management.hotel_booking_form_template', {'facilities': facilities})
+
+    @http.route('/dynamic_select/options', type='jsonrpc', auth='public')
+    def get_options(self, source, parent_id=None):
+        config = DYNAMIC_SOURCES.get(source)
+        if not config:
+            return []
+        try:
+            parent_id = int(parent_id)
+        except (TypeError, ValueError):
+            return []
+        records = request.env[config['model']].sudo().search_read(
+            [(config['parent_field'], '=', parent_id)],
+            ['id', config['label_field']],
+            order=config['order'],
+            limit=config['limit'],
+        )
+        return [
+            {'id': rec['id'], 'label': rec[config['label_field']]}
+            for rec in records
+        ]
+
+    @http.route(['/website/hotelbooking/create'], type='http', auth="public", methods=['POST'], website=True, csrf=False)
     def create_customer(self, **post):
         facility_ids = request.httprequest.form.getlist('facility_select')
         facility_ids = list(map(int, facility_ids)) if facility_ids else []
