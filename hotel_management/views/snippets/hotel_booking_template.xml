@@ -9,12 +9,13 @@
             <label class="form-label" t-att-for="name">
                 <t t-out="label"/>
             </label>
-            <select class="form-select" t-att-name="name" t-att-id="name" disabled="disabled">
+            <select class="form-select" t-att-name="name" t-att-id="name">
                 <option value="">
                     <t t-out="placeholder or 'Select Room'"/>
                 </option>
             </select>
         </div>
+
     </template>
     <template id="hotel_management.hotel_booking_form_template" name="Hotel Booking Form">
         <section class="container py-5">
@@ -25,24 +26,6 @@
                             <h3 class="mb-4 text-center">Hotel Booking</h3>
                             <form action="/website/hotelbooking/create" method="post" class="o_mark_required"
                                   data-mark="*">
-                                <div class="mb-3">
-                                    <label class="form-label" for="facility_id">Facility</label>
-                                    <select class="form-select" name="facility_id" id="facility_id">
-                                        <option value="">Select a Facility</option>
-                                        <t t-foreach="facilities" t-as="facility">
-                                            <option t-att-value="facility.id">
-                                                <t t-out="facility.name"/>
-                                            </option>
-                                        </t>
-                                    </select>
-                                </div>
-                                <t t-call="hotel_management.dynamic_room_select_field">
-                                    <t t-set="name" t-value="'room_number'"/>
-                                    <t t-set="label" t-value="'Room'"/>
-                                    <t t-set="source" t-value="'room'"/>
-                                    <t t-set="parent_selector" t-value="'#facility_id'"/>
-                                    <t t-set="placeholder" t-value="'Select a Room'"/>
-                                </t>
                                 <div class="mb-3">
                                     <label class="form-label">Room Type</label>
                                     <select name="room_type" class="form-control">
@@ -57,6 +40,7 @@
                                       rel="stylesheet"/>
                                 <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
                                 <!-- Tags Dropdown (Select2 Native Pills) -->
+
                                 <div class="mb-3 s_website_form_field s_website_form_custom" data-type="many2many"
                                      data-name="Tag">
                                     <label class="s_website_form_label" for="facility_select">
@@ -70,6 +54,13 @@
                                         </t>
                                     </select>
                                 </div>
+                                <t t-call="hotel_management.dynamic_room_select_field">
+                                    <t t-set="name" t-value="'room_number'"/>
+                                    <t t-set="label" t-value="'Room Id'"/>
+                                    <t t-set="source" t-value="'room'"/>
+                                    <t t-set="parent_selector" t-value="'#facility_select'"/>
+                                    <t t-set="placeholder" t-value="'Select a Room'"/>
+                                </t>
                                 <!-- Initialize Select2 -->
                                 <script type="text/javascript">
                                     $(document).ready(function() {
@@ -84,17 +75,6 @@
                                     color:#212529;;
                                     }
                                 </style>
-                                <div class="mb-3">
-                                    <label class="form-label">Room</label>
-                                    <select id="room_id" class="form-control"
-                                            name="room_id">
-                                        <option value="">Select Room</option>
-                                        <t t-foreach="request.env['hotel.rooms'].sudo().search([('state', '=', 'available')])"
-                                           t-as="room">
-                                            <option t-att-value="room.id" t-out="room.room_number"></option>
-                                        </t>
-                                    </select>
-                                </div>
                                 <div class="mb-3">
                                     <label class="form-label">Check In Date</label>
                                     <span class="s_website_form_mark">*</span>
@@ -136,4 +116,12 @@
             </div>
         </t>
     </template>
+
+    <!-- Website Menu Record -->
+    <record id="menu_hotel_booking_form" model="website.menu">
+        <field name="name">Hotel Booking</field>
+        <field name="url">/website/hotelbooking/form</field>
+        <field name="parent_id" ref="website.main_menu"/>
+        <field name="sequence" type="int">60</field>
+    </record>
 </odoo>

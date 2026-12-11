@@ -62,12 +62,13 @@ class WebsiteHotelBookingForm(http.Controller):
             parent_id = int(parent_id)
         except (TypeError, ValueError):
             return []
-        records = request.env[config['model']].sudo().search_read(
-            [(config['parent_field'], '=', parent_id)],
-            ['id', config['label_field']],
-            order=config['order'],
-            limit=config['limit'],
-        )
+        # records = request.env[config['model']].sudo().search_read(
+        #     [(config['parent_field'], '=', parent_id)],
+        #     ['id', config['label_field']],
+        #     order=config['order'],
+        #     limit=config['limit'],
+        # )
+        records = request.env['hotel.rooms'].sudo().search_read([])
         return [
             {'id': rec['id'], 'label': rec[config['label_field']]}
             for rec in records
