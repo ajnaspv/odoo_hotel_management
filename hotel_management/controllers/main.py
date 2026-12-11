@@ -7,12 +7,10 @@ from odoo.http.stream import content_disposition
 from odoo.tools import html_escape
 
 DYNAMIC_SOURCES = {
-    'states': {
+    'rooms': {
         'model': 'hotel.rooms',
-        'parent_field': 'facility_id',
-        'label_field': 'name',
-        'order': 'name',
-        'limit': 200,
+        'parent_field': 'facilities_id',
+        'label_field': 'room_number',
     },
 }
 
@@ -62,13 +60,10 @@ class WebsiteHotelBookingForm(http.Controller):
             parent_id = int(parent_id)
         except (TypeError, ValueError):
             return []
-        # records = request.env[config['model']].sudo().search_read(
-        #     [(config['parent_field'], '=', parent_id)],
-        #     ['id', config['label_field']],
-        #     order=config['order'],
-        #     limit=config['limit'],
-        # )
-        records = request.env['hotel.rooms'].sudo().search_read([])
+        records = request.env[config['model']].sudo().search_read(
+            [(config['parent_field'], 'in', parent_id)],
+            ['id', config['label_field']],
+        )
         return [
             {'id': rec['id'], 'label': rec[config['label_field']]}
             for rec in records

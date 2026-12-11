@@ -57,7 +57,7 @@
                                 <t t-call="hotel_management.dynamic_room_select_field">
                                     <t t-set="name" t-value="'room_number'"/>
                                     <t t-set="label" t-value="'Room Id'"/>
-                                    <t t-set="source" t-value="'room'"/>
+                                    <t t-set="source" t-value="'rooms'"/>
                                     <t t-set="parent_selector" t-value="'#facility_select'"/>
                                     <t t-set="placeholder" t-value="'Select a Room'"/>
                                 </t>
