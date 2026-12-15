@@ -1,6 +1,7 @@
-import { Interaction } from "@web/public/interaction";
-import { registry } from "@web/core/registry";
-import { rpc } from "@web/core/network/rpc";
+import {Interaction} from "@web/public/interaction";
+import {registry} from "@web/core/registry";
+import {rpc} from "@web/core/network/rpc";
+
 export class DynamicSelect extends Interaction {
     static selector = ".s_dynamic_select";
     dynamicContent = {
@@ -10,41 +11,78 @@ export class DynamicSelect extends Interaction {
             }),
         },
     };
+
     setup() {
+
         this.select = this.el.querySelector("select");
         this.source = this.el.dataset.source;
         this.placeholder = this.el.dataset.placeholder;
-        this.parentSelect = document.querySelector(this.el.dataset.parent);
+        this.facilitySelect = document.querySelector('select[name="facility_select"]');
+        this.roomTypeSelect = document.querySelector('select[name="room_type"]');
         this.cache = new Map();
         this.requestId = 0;
         this.loading = false;
     }
+
+    //  async willStart() {
+    //     const result = await rpc('/get_rooms_facilities', {});
+    //     if(result){
+    //         this.$target.empty().html(renderToElement('hotel_management.hotel_booking_form_template', {facilities: result}))
+    //     }
+    // }
     start() {
-        if (!this.parentSelect) {
+        if (!this.facilitySelect) {
             return;
         }
-        this.addListener(this.parentSelect, "change", (ev) =>
-            this.onParentChange(ev)
+        this.addListener(this.facilitySelect, "change", (ev) =>
+            this.onFacilityChange(ev)
+        );
+        if (!this.roomTypeSelect) {
+            return;
+        }
+        this.addListener(this.roomTypeSelect, "change", (ev) =>
+            this.onRoomTypeChange(ev)
         );
         // The parent may already have a value, for example after a
         // validation error or when the browser restores the form.
-        if (this.parentSelect.value) {
-            this.loadOptions(this.parentSelect.value);
+        if (this.facilitySelect.value) {
+            this.loadOptions(this.facilitySelect.value);
         }
     }
-    onParentChange(ev) {
-        const parentId = ev.target.value;
-        if (!parentId) {
+
+    onFacilityChange(ev) {
+        let facilityId = ev.target.value;
+        let roomTypeId;
+        if (this.roomTypeSelect.value == ""){
+           roomTypeId = null;
+        }
+        else{
+            roomTypeId = this.roomTypeSelect.value;
+        }
+        if (!facilityId) {
             this.fillOptions([]);
             return;
         }
-        this.loadOptions(parentId);
+        this.loadOptions(facilityId,roomTypeId);
     }
-    async loadOptions(parentId) {
-        if (this.cache.has(parentId)) {
-            this.fillOptions(this.cache.get(parentId));
+
+    onRoomTypeChange(ev) {
+        let roomTypeId = ev.target.value;
+        let facilityId;
+        if (this.facilitySelect.value == ""){
+           facilityId = null;
+        }
+        else{
+            facilityId = this.facilitySelect.value;
+        }
+        if (!roomTypeId) {
+            this.fillOptions([]);
             return;
         }
+        this.loadOptions(facilityId,roomTypeId);
+    }
+
+    async loadOptions(facilityId,roomTypeId) {
         const currentRequest = ++this.requestId;
         this.loading = true;
         this.updateContent();
@@ -52,8 +90,8 @@ export class DynamicSelect extends Interaction {
         try {
             options = await this.waitFor(
                 rpc("/dynamic_select/options", {
-                    source: this.source,
-                    parent_id: parentId,
+                    facility_id: facilityId,
+                    room_type_id: roomTypeId,
                 })
             );
         } catch {
@@ -64,19 +102,21 @@ export class DynamicSelect extends Interaction {
         if (currentRequest !== this.requestId) {
             return;
         }
-        this.cache.set(parentId, options);
+        this.cache.set(facilityId, options);
         this.loading = false;
         this.updateContent();
         this.fillOptions(options);
     }
+
     fillOptions(options) {
         this.select.replaceChildren(new Option(this.placeholder, ""));
         for (const option of options) {
             this.select.append(new Option(option.label, option.id));
         }
-        this.select.disabled = !options.length;
+        // this.select.disabled = !options.length;
     }
 }
+
 registry
     .category("public.interactions")
     .add("hotel_management.dynamic_select", DynamicSelect);

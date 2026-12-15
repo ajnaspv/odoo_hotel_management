@@ -3,16 +3,7 @@ from odoo import http
 from odoo.http  import request
 from odoo.http.dispatcher import serialize_exception
 from odoo.http.stream import content_disposition
-
 from odoo.tools import html_escape
-
-DYNAMIC_SOURCES = {
-    'rooms': {
-        'model': 'hotel.rooms',
-        'parent_field': 'facilities_id',
-        'label_field': 'room_number',
-    },
-}
 
 class XLSXReportController(http.Controller):
     """Xlsx Report controller"""
@@ -44,30 +35,37 @@ class XLSXReportController(http.Controller):
             }
             return request.make_response(html_escape(json.dumps(error)))
 
-
 class WebsiteHotelBookingForm(http.Controller):
+
+    @http.route('/get_rooms_facilities', auth="public", type='jsonrpc',
+                website=True)
+    def get_rooms_facility(self):
+        """Get the website categories for the snippet."""
+        facilities = request.env['hotel.rooms.facilities'].sudo().search([])
+        return facilities
+
     @http.route(['/website/hotelbooking/form'], type='http', auth="public", website=True)
     def customer_form(self, **kw):
         facilities = request.env['hotel.rooms.facilities'].sudo().search([])
+        print(facilities)
         return request.render('hotel_management.hotel_booking_form_template', {'facilities': facilities})
 
     @http.route('/dynamic_select/options', type='jsonrpc', auth='public')
-    def get_options(self, source, parent_id=None):
-        config = DYNAMIC_SOURCES.get(source)
-        if not config:
+    def get_options(self, facility_id=None, room_type_id=None):
+        print(facility_id,room_type_id)
+        domain = [('state', '=', 'available')]
+        if room_type_id:
+            domain.append(('bed_type', '=', room_type_id))
+        if facility_id:
+            domain.append(('facilities_id', 'in', int(facility_id)))
+        rooms = request.env['hotel.rooms'].sudo().search(domain)
+        if not rooms:
             return []
-        try:
-            parent_id = int(parent_id)
-        except (TypeError, ValueError):
-            return []
-        records = request.env[config['model']].sudo().search_read(
-            [(config['parent_field'], 'in', parent_id)],
-            ['id', config['label_field']],
-        )
         return [
-            {'id': rec['id'], 'label': rec[config['label_field']]}
-            for rec in records
+            {'id': room['id'], 'label': room['room_number']}
+            for room in rooms
         ]
+
 
     @http.route(['/website/hotelbooking/create'], type='http', auth="public", methods=['POST'], website=True, csrf=False)
     def create_customer(self, **post):
