@@ -42,8 +42,7 @@
             'hotel_management/static/src/js/action_manager.js',
         ],
         'web.assets_frontend': [
-            'hotel_management/static/src/interactions/dynamic_select.js',
-            'hotel_management/static/src/scss/dynamic_select.scss',
+            'hotel_management/static/src/interactions/hotel_booking.js',
         ],
     },
 }

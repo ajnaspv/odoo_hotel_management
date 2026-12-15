@@ -19,17 +19,26 @@ export class DynamicSelect extends Interaction {
         this.placeholder = this.el.dataset.placeholder;
         this.facilitySelect = document.querySelector('select[name="facility_select"]');
         this.roomTypeSelect = document.querySelector('select[name="room_type"]');
-        this.cache = new Map();
+        // this.cache = new Map();
         this.requestId = 0;
         this.loading = false;
     }
 
-    //  async willStart() {
-    //     const result = await rpc('/get_rooms_facilities', {});
-    //     if(result){
-    //         this.$target.empty().html(renderToElement('hotel_management.hotel_booking_form_template', {facilities: result}))
-    //     }
-    // }
+     async willStart() {
+        let options = [];
+        try {
+            options = await this.waitFor(
+                rpc("/dynamic_select/options", {
+                    facility_id: null,
+                    room_type_id: null,
+                })
+            );
+        } catch {
+            options = [];
+        }
+        this.fillOptions(options);
+    }
+
     start() {
         if (!this.facilitySelect) {
             return;
@@ -102,7 +111,7 @@ export class DynamicSelect extends Interaction {
         if (currentRequest !== this.requestId) {
             return;
         }
-        this.cache.set(facilityId, options);
+        // this.cache.set(facilityId, options);
         this.loading = false;
         this.updateContent();
         this.fillOptions(options);
@@ -113,7 +122,6 @@ export class DynamicSelect extends Interaction {
         for (const option of options) {
             this.select.append(new Option(option.label, option.id));
         }
-        // this.select.disabled = !options.length;
     }
 }
 
