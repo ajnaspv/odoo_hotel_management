@@ -14,6 +14,7 @@ export class HotelBookingInteraction extends Interaction {
         this.facility = document.querySelector('select[name="facility_select"]');
         this.checkInDate = document.querySelector('input[name="check_in"]');
         this.expectedDate = document.querySelector('input[name="expected_days"]');
+        this.errorMsg = document.querySelector('.error_msg');
     }
     // async willStart() {
     //     // Load saved todos from localStorage (or server)
@@ -26,8 +27,9 @@ export class HotelBookingInteraction extends Interaction {
     //     this.renderTodos();
     // }
     createBooking(ev) {
+        this.errorMsg.hidden = true;
         if (this.checkInDate.value == ""){
-            console.log("Check in Date Must")
+            this.errorMsg.hidden = false;
         }
         else{
             let data = {
@@ -40,7 +42,7 @@ export class HotelBookingInteraction extends Interaction {
             rpc("/website/hotelbooking/create", {
                     data: data,
                 })
-            return request.render('hotel_management.hotel_success_form_template')
+            window.location.href = '/website/hotelbooking/success';
         }
     }
     // destroy() {

@@ -37,10 +37,9 @@ class XLSXReportController(http.Controller):
 
 class WebsiteHotelBookingForm(http.Controller):
 
-    @http.route(['/website/hotelbooking/form'], type='http', auth="public", website=True)
-    def customer_form(self, **kw):
-        facilities = request.env['hotel.rooms.facilities'].sudo().search([])
-        return request.render('hotel_management.hotel_booking_form_template', {'facilities': facilities})
+    @http.route(['/website/hotelbooking/success'], type='http', auth="public", website=True)
+    def booking_success(self, **kw):
+        return request.render('hotel_management.hotel_success_form_template')
 
     @http.route('/dynamic_select/options', type='jsonrpc', auth='public')
     def get_options(self, facility_id=None, room_type_id=None):
@@ -66,7 +65,7 @@ class WebsiteHotelBookingForm(http.Controller):
             'guest_id': request.env.user.partner_id.id,
             'check_in_date': data['check_in_date'],
             'expected_days': data['expected_days'],
-            'bed_type': data['bed_type'],
+            'bed_type': data['bed_type'] if data['bed_type'] !="" else None,
             'facility_ids': facility_ids,
             'state': 'draft',
         })

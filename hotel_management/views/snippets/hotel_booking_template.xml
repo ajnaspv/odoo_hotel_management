@@ -1,17 +1,17 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
     <!-- Customer Create Form Template -->
-<!--    <template id="dynamic_room_select_field" name="Dynamic Select Field">-->
-<!--        <div class="mb-3 s_dynamic_select"-->
-<!--             t-att-data-placeholder="placeholder or 'Select Room'">-->
-<!--            <label class="form-label">Room Number</label>-->
-<!--            <select class="form-select" name="room_number" id="room_number">-->
-<!--                <option value="">-->
-<!--                    <t t-out="placeholder or 'Select Room'"/>-->
-<!--                </option>-->
-<!--            </select>-->
-<!--        </div>-->
-<!--    </template>-->
+    <!--    <template id="dynamic_room_select_field" name="Dynamic Select Field">-->
+    <!--        <div class="mb-3 s_dynamic_select"-->
+    <!--             t-att-data-placeholder="placeholder or 'Select Room'">-->
+    <!--            <label class="form-label">Room Number</label>-->
+    <!--            <select class="form-select" name="room_number" id="room_number">-->
+    <!--                <option value="">-->
+    <!--                    <t t-out="placeholder or 'Select Room'"/>-->
+    <!--                </option>-->
+    <!--            </select>-->
+    <!--        </div>-->
+    <!--    </template>-->
     <template id="hotel_management.hotel_booking_form_template" name="Hotel Booking Form">
         <section class="container py-5">
             <div class="row justify-content-center">
@@ -31,25 +31,25 @@
                                     </select>
                                 </div>
                                 <!--Load jQuery and Select2 via CDN to bypass Odoo 20 missing asset issues-->
-<!--                                <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>-->
-<!--                                <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css"-->
-<!--                                      rel="stylesheet"/>-->
-<!--                                <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>-->
-<!--                                &lt;!&ndash; Tags Dropdown (Select2 Native Pills) &ndash;&gt;-->
+                                <!--                                <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>-->
+                                <!--                                <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css"-->
+                                <!--                                      rel="stylesheet"/>-->
+                                <!--                                <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>-->
+                                <!--                                &lt;!&ndash; Tags Dropdown (Select2 Native Pills) &ndash;&gt;-->
 
-<!--                                <div class="mb-3 s_website_form_field s_website_form_custom" data-type="many2many"-->
-<!--                                     data-name="Tag">-->
-<!--                                    <label class="s_website_form_label" for="facility_select">-->
-<!--                                        <span class="form-label">Facilities</span>-->
-<!--                                    </label>-->
-<!--                                    <select id="facility_select" class="form-control"-->
-<!--                                            name="facility_select" multiple="multiple" t-on-change="functionToBeCalled">-->
-<!--                                        <t t-foreach="request.env['hotel.rooms.facilities'].sudo().search([])"-->
-<!--                                           t-as="facility">-->
-<!--                                            <option t-att-value="facility.id" t-out="facility.name"></option>-->
-<!--                                        </t>-->
-<!--                                    </select>-->
-<!--                                </div>-->
+                                <!--                                <div class="mb-3 s_website_form_field s_website_form_custom" data-type="many2many"-->
+                                <!--                                     data-name="Tag">-->
+                                <!--                                    <label class="s_website_form_label" for="facility_select">-->
+                                <!--                                        <span class="form-label">Facilities</span>-->
+                                <!--                                    </label>-->
+                                <!--                                    <select id="facility_select" class="form-control"-->
+                                <!--                                            name="facility_select" multiple="multiple" t-on-change="functionToBeCalled">-->
+                                <!--                                        <t t-foreach="request.env['hotel.rooms.facilities'].sudo().search([])"-->
+                                <!--                                           t-as="facility">-->
+                                <!--                                            <option t-att-value="facility.id" t-out="facility.name"></option>-->
+                                <!--                                        </t>-->
+                                <!--                                    </select>-->
+                                <!--                                </div>-->
                                 <div class="mb-3">
                                     <label class="form-label" for="facility_select">Facilities</label>
                                     <select class="form-select" name="facility_select" id="facility_select">
@@ -60,22 +60,22 @@
                                         </t>
                                     </select>
                                 </div>
-<!--                                <t t-call="hotel_management.dynamic_room_select_field">-->
-<!--                                    <t t-set="name" t-value="'room_number'"/>-->
-<!--                                    <t t-set="label" t-value="'Room Id'"/>-->
-<!--                                    <t t-set="source" t-value="'rooms'"/>-->
-<!--                                    <t t-set="parent_selector" t-value="'#facility_select'"/>-->
-<!--                                    <t t-set="placeholder" t-value="'Select a Room'"/>-->
-<!--                                </t>-->
+                                <!--                                <t t-call="hotel_management.dynamic_room_select_field">-->
+                                <!--                                    <t t-set="name" t-value="'room_number'"/>-->
+                                <!--                                    <t t-set="label" t-value="'Room Id'"/>-->
+                                <!--                                    <t t-set="source" t-value="'rooms'"/>-->
+                                <!--                                    <t t-set="parent_selector" t-value="'#facility_select'"/>-->
+                                <!--                                    <t t-set="placeholder" t-value="'Select a Room'"/>-->
+                                <!--                                </t>-->
                                 <!--Initialize Select2-->
-<!--                                <script type="text/javascript">-->
-<!--                                    $(document).ready(function() {-->
-<!--                                    $('#facility_select').select2({-->
-<!--                                    placeholder: "Select Facilities",-->
-<!--                                    width: '100%',-->
-<!--                                    });-->
-<!--                                    });-->
-<!--                                </script>-->
+                                <!--                                <script type="text/javascript">-->
+                                <!--                                    $(document).ready(function() {-->
+                                <!--                                    $('#facility_select').select2({-->
+                                <!--                                    placeholder: "Select Facilities",-->
+                                <!--                                    width: '100%',-->
+                                <!--                                    });-->
+                                <!--                                    });-->
+                                <!--                                </script>-->
                                 <style>
                                     ::placeholder{
                                     color:#212529;;
@@ -85,6 +85,9 @@
                                     <label class="form-label">Check In Date</label>
                                     <span class="s_website_form_mark">*</span>
                                     <input type="date" name="check_in" class="form-control" required=""/>
+                                    <span class="error_msg" style="color:red" hidden="true">*Check In date Is Required.
+                                    </span>
+
                                 </div>
                                 <div class="mb-4">
                                     <label class="form-label">Expected Days to Stay</label>
@@ -92,8 +95,8 @@
                                 </div>
                                 <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
                                 <div class="d-grid">
-                                    <span id="s_website_form_result"></span>
-                                    <input type="button" class="btn btn-primary booking-confirm-btn" value="Confirm Booking"/>
+                                    <input type="button" class="btn btn-primary booking-confirm-btn"
+                                           value="Confirm Booking"/>
                                 </div>
                             </form>
                         </div>
