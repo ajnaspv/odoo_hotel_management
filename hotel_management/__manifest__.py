@@ -1,6 +1,6 @@
 {
     'name': "Hotel management",
-    'depends': ['base', 'mail', 'account', 'base_automation'],
+    'depends': ['base', 'mail', 'account', 'base_automation', 'website'],
     'application': True,
     'version': '20.0.1.0.0',
     'author': "Ajnas P V",
@@ -31,12 +31,18 @@
         'reports/hotel_report_template.xml',
         'reports/hotel_report_views.xml',
         'wizard/hotel_report_wizard_views.xml',
+        'views/snippets/hotel_banner_snippet_template.xml',
+        'views/snippets/snippet_registration.xml',
+        'views/snippets/hotel_booking_template.xml',
 
         'views/hotel_menus.xml',
     ],
     'assets': {
         'web.assets_backend': [
             'hotel_management/static/src/js/action_manager.js',
+        ],
+        'web.assets_frontend': [
+            'hotel_management/static/src/interactions/hotel_booking.js',
         ],
     },
 }

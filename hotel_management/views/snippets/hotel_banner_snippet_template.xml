@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <template id="hotel_management.hotel_banner_snippet_template" name="Hotel Banner">
+        <section class="s_basic_snippet">
+            <div class="container py-4">
+
+                <div class="row">
+                <div class="col-md-12 oe_img_bg pt56 pb48 col-12" style="background-image: url('/hotel_management/static/src/img/hotel_banner3.png'); background-position: 50% 84.7081%;">
+                    <div class="o_we_bg_filter bg-black-50" contenteditable="false"></div>
+                    <h2 style="text-align: center; font-size: 36px;"><font class="text-white">Green View Hotel</font></h2>
+                    <p class="lead" style="text-align: center;"><font class="text-white">If you are looking premium stay with luxury Food,<br/> You can book Room Now without any confusion..</font></p>
+                </div>
+            </div>
+            </div>
+        </section>
+    </template>
+</odoo>

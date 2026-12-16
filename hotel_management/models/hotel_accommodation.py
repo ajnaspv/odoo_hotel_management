@@ -1,6 +1,6 @@
 from datetime import timedelta, datetime
 from odoo import fields,models, api, _
-from odoo.exceptions import UserError
+from odoo.exceptions import UserError, ValidationError
 from odoo import Command
 from odoo.orm.fields_relational import Many2one
 
@@ -34,7 +34,7 @@ class HotelAccommodation(models.Model):
         ('dormitory', 'Dormitory'),
     ])
     facility_ids = fields.Many2many('hotel.rooms.facilities',string='Facility')
-    room_id = fields.Many2one('hotel.rooms',string='Rooms' , domain="[('bed_type', '=', bed_type), ('facilities_id', '=', facility_ids), ('state', '=', 'available')] if bed_type and facility_ids else [('bed_type', '=', bed_type), ('state', '=', 'available')] if bed_type else [('facilities_id', '=', facility_ids), ('state', '=', 'available')] if facility_ids else [('state', '=', 'available')]", required=True)
+    room_id = fields.Many2one('hotel.rooms',string='Rooms' , domain="[('bed_type', '=', bed_type), ('facilities_id', '=', facility_ids), ('state', '=', 'available')] if bed_type and facility_ids else [('bed_type', '=', bed_type), ('state', '=', 'available')] if bed_type else [('facilities_id', '=', facility_ids), ('state', '=', 'available')] if facility_ids else [('state', '=', 'available')]")
     state = fields.Selection([
         ('draft', 'Draft'),
         ('check_in', 'Check-In'),
@@ -84,6 +84,8 @@ class HotelAccommodation(models.Model):
             ('res_model', '=', 'hotel.accommodation'),
             ('res_id', '=', self.id)
         ])
+        if not self.room_id:
+            raise UserError("Please Choose Any Room before Check-In")
         if self.id_proof or attachments:
             if len(self.additional_guest_ids)!=self.number_of_guests-1:
                 raise UserError("Number of Guests or details is not correct. Please Provide details of all Guests.")
