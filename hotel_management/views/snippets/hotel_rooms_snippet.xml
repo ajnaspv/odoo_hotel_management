@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <template id="hotel_management.hotel_rooms_list">
+        <section class="hotel_rooms">
+            <div class="container">
+                <h3 class="section_heading">Hotel Rooms</h3>
+                <div class="categories_wrapper">
+                    <div class="type" style="font-weight: 700; font-size: 20px;">
+                        <h1>Result print here</h1>
+                                <t t-out="result"/>
+                            </div>
+<!--                    <t t-foreach="result.rooms" t-as="room" t-key="room.id">-->
+<!--                        <div class="categories">-->
+<!--&lt;!&ndash;                            <div class="img_wrapper">&ndash;&gt;-->
+<!--&lt;!&ndash;                                <t t-if="room.image_1920">&ndash;&gt;-->
+<!--&lt;!&ndash;                                    <img t-att-src="'data:image/png;base64,' + category.image_1920"&ndash;&gt;-->
+<!--&lt;!&ndash;                                         class="img img-fluid rotate-center"&ndash;&gt;-->
+<!--&lt;!&ndash;                                         t-att-alt="category.name or 'Category Image'"&ndash;&gt;-->
+<!--&lt;!&ndash;                                         loading="lazy"/>&ndash;&gt;-->
+<!--&lt;!&ndash;                                </t>&ndash;&gt;-->
+<!--&lt;!&ndash;                                <t t-else="">&ndash;&gt;-->
+<!--&lt;!&ndash;                                    <img src="/theme_og_store/static/src/img/default_category.svg"&ndash;&gt;-->
+<!--&lt;!&ndash;                                         class="img img-fluid rotate-center"&ndash;&gt;-->
+<!--&lt;!&ndash;                                         alt="Default Category Image"&ndash;&gt;-->
+<!--&lt;!&ndash;                                         loading="lazy"/>&ndash;&gt;-->
+<!--&lt;!&ndash;                                </t>&ndash;&gt;-->
+<!--&lt;!&ndash;                            </div>&ndash;&gt;-->
+<!--                            <div class="type" style="font-weight: 700; font-size: 20px;">-->
+<!--                                <t t-out="room.room_number"/>-->
+<!--                            </div>-->
+<!--                        </div>-->
+<!--                    </t>-->
+                </div>
+            </div>
+        </section>
+    </template>
+</odoo>

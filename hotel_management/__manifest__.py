@@ -34,6 +34,7 @@
         'views/snippets/hotel_banner_snippet_template.xml',
         'views/snippets/snippet_registration.xml',
         'views/snippets/hotel_booking_template.xml',
+        'views/snippets/hotel_rooms_snippet.xml',
 
         'views/hotel_menus.xml',
     ],
@@ -43,6 +44,8 @@
         ],
         'web.assets_frontend': [
             'hotel_management/static/src/interactions/hotel_booking.js',
+            'hotel_management/static/src/interactions/dynamic_select.js',
+            'hotel_management/static/src/interactions/hotel_rooms.js',
         ],
     },
 }

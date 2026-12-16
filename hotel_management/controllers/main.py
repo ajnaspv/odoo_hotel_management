@@ -69,3 +69,15 @@ class WebsiteHotelBookingForm(http.Controller):
             'facility_ids': facility_ids,
             'state': 'draft',
         })
+
+    # class WebsiteRooms(http.Controller):
+    #     @http.route('/get_hotel_rooms', auth="public", type='http',website=True
+    #     )
+    #     def get_hotel_rooms(self):
+    #         rooms = request.env['hotel.rooms'].sudo().search_read(fields=['room_number', 'rent', 'id']
+    #         )
+    #         values = {
+    #             'rooms': rooms,
+    #         }
+    #         print(values)
+    #         return request.render("hotel_management.hotel_rooms_list", {'result': values})
