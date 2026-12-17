@@ -35,6 +35,7 @@
         'views/snippets/snippet_registration.xml',
         'views/snippets/hotel_booking_template.xml',
         'views/snippets/hotel_rooms_snippet.xml',
+        'views/snippets/xml/hotel_rooms_content.xml',
 
         'views/hotel_menus.xml',
     ],

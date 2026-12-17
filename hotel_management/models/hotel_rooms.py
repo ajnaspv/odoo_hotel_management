@@ -1,3 +1,5 @@
+import string
+
 from odoo import fields, models, api
 
 
@@ -12,6 +14,7 @@ class HotelRooms(models.Model):
         default=lambda self: self.env.company,
     )
     room_number = fields.Char(string="Room Number")
+    image = fields.Image(string='Image')
     bed_type = fields.Selection([
         ('single', 'Single'),
         ('double', 'Double'),

@@ -15,6 +15,7 @@
             <list string="Hotels">
                 <field name="room_number"/>
                 <field name="bed_type"/>
+                <field name="image" widget="image" options="{'size': [128, 128]}"/>
                 <field name="rent"/>
                 <field name="facilities_id"/>
                 <field name="state"/>
@@ -36,7 +37,9 @@
                         <group>
                             <field name="room_number"/>
                             <field name="bed_type"/>
-
+                        </group>
+                        <group>
+                            <field name="image" widget="image" options="{'size': [128, 128]}" nolabel="1" class="oe_avatar"/>
                         </group>
                         <group>
                             <field name="currency_id" invisible="1"/>

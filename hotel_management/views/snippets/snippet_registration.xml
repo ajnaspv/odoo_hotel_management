@@ -11,8 +11,5 @@
         <xpath expr="//snippets[@id='snippet_structure']/*[1]" position="before">
             <t t-snippet="hotel_management.hotel_booking_form_template" string="Hotel Booking" group="hotel_snippet"/>
         </xpath>
-        <xpath expr="//snippets[@id='snippet_structure']/*[1]" position="before">
-            <t t-snippet="hotel_management.hotel_rooms_list" string="Hotel Rooms" group="hotel_snippet"/>
-        </xpath>
     </template>
 </odoo>

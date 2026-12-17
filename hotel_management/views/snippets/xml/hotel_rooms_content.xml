@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+   <template id="hotel_rooms_content" name="Hotel Rooms">
+       <section class="hotel_rooms">
+           <div class="container">
+               <div class="alert alert-info">
+                   <h4>Your Hotel Rooms snippet will be displayed here...
+                       Please save to view the snippet
+                   </h4>
+               </div>
+           </div>
+       </section>
+   </template>
+   <template id="hotel_rooms_snippet" inherit_id="website.snippets"
+             name="Category Highlight Snippet">
+       <xpath expr="//snippets[@id='snippet_groups']" position="inside">
+           <t t-snippet="hotel_management.hotel_rooms_content"
+              t-thumbnail="/hotel_management/static/src/images.jpeg"/>
+       </xpath>
+       <xpath expr="//snippets[@id='snippet_structure']" position="inside">
+           <t t-snippet="hotel_management.hotel_rooms_content"/>
+       </xpath>
+   </template>
+</odoo>
