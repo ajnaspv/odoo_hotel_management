@@ -15,19 +15,16 @@ export class HotelRooms extends Interaction {
         this.result = await this.waitFor(
             rpc("/get_hotel_rooms", {})
         )
-
+        console.log(this.result)
     }
     start() {
         console.log(this.el)
         const room_page = renderToElement("hotel_management.hotel_rooms_list", {
             result:this.result,
         });
-        console.log("sdfh", room_page)
         this.formContainer.replaceChildren(room_page)
     }
 }
-
-
 registry
     .category("public.interactions")
     .add("hotel_management.hotel_rooms", HotelRooms);

@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<templates xml:space="preserve">
+   <t t-name="hotel_management.hotel_rooms_list">
+       <section class="hotel_rooms">
+           <div class="container">
+
+  <div class="row">
+      <t t-foreach="result.rooms" t-as="room" t-key="room.id">
+    <div class="col-sm">
+      <div class="card" style="width: 18rem;">
+  <t t-if="room.image">
+                                   <img t-att-src="'data:image/jpg;base64,' + room.image.content"
+                                        class="img img-fluid rotate-center"
+                                        t-att-alt="room.room_number or 'Room Image'"
+                                        loading="lazy"
+                                        t-att-class="object-fit-cover"/>
+                               </t>
+          <t t-else="">
+                                   <img src="hotel_management/static/src/img/hotel_banner.jpg"
+                                        class="img img-fluid rotate-center"
+                                        alt="Default Room Image"
+                                        loading="lazy"
+                                        t-att-class="object-fit-cover"/>
+                               </t>
+          <div class="card-body">
+    <h5 class="card-title"><t t-out="'Room: '+ room.room_number"/></h5>
+              <span class="ref-prdt-offer-price" data-oe-type="monetary" data-oe-expression="room.rent">$ <b><span
+                                                       class="oe_currency_value"
+                                                       t-out="room.rent"/></b>
+                                               </span>/Night
+              <h6 class="card-title"><t t-out="'Bed Type: '+ room.bed_type"/></h6>
+              <p class="card-text"><t t-out="'Facilities '+ room.facilities_id"/></p>
+
+  </div>
+</div>
+    </div>
+      </t>
+</div>
+           </div>
+       </section>
+   </t>
+</templates>

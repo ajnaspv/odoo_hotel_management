@@ -73,8 +73,20 @@ class WebsiteHotelBookingForm(http.Controller):
     class WebsiteRooms(http.Controller):
         @http.route('/get_hotel_rooms',type='jsonrpc', auth='public', website=True)
         def get_hotel_rooms(self):
-            result = request.env['hotel.rooms'].sudo().search_read(fields=['room_number', 'rent', 'id']
+            result = request.env['hotel.rooms'].sudo().search_read(fields=['room_number', 'rent', 'image', 'id', 'facilities_id','bed_type']
             )
-            print(result)
-            return result
+            values = {
+                'rooms': result,
+            }
+            return values
+
+    class WebsiteRooms(http.Controller):
+        @http.route('/get_carousel_images',type='jsonrpc', auth='public', website=True)
+        def get_carousel_images(self):
+            result = request.env['hotel.gallery.images'].sudo().search_read(fields=['sequence', 'image']
+            )
+            values = {
+                'images': result,
+            }
+            return values
 

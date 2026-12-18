@@ -11,6 +11,17 @@
            </div>
        </section>
    </template>
+    <template id="pre_carousel_content" name="Hotel Images">
+       <section class="hotel_gallery_images">
+           <div class="container">
+               <div class="alert alert-info">
+                   <h4>Your Hotel Image snippet will be displayed here...
+                       Please save to view the snippet
+                   </h4>
+               </div>
+           </div>
+       </section>
+   </template>
    <template id="hotel_rooms_snippet" inherit_id="website.snippets"
              name="Category Highlight Snippet">
        <xpath expr="//snippets[@id='snippet_groups']" position="inside">
@@ -19,6 +30,7 @@
        </xpath>
        <xpath expr="//snippets[@id='snippet_structure']" position="inside">
            <t t-snippet="hotel_management.hotel_rooms_content"/>
+           <t t-snippet="hotel_management.pre_carousel_content"/>
        </xpath>
    </template>
 </odoo>

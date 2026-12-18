@@ -34,8 +34,8 @@
         'views/snippets/hotel_banner_snippet_template.xml',
         'views/snippets/snippet_registration.xml',
         'views/snippets/hotel_booking_template.xml',
-        'views/snippets/hotel_rooms_snippet.xml',
-        'views/snippets/xml/hotel_rooms_content.xml',
+        'views/snippets/hotel_rooms_content.xml',
+        'views/hotel_gallery_images_views.xml',
 
         'views/hotel_menus.xml',
     ],
@@ -47,6 +47,9 @@
             'hotel_management/static/src/interactions/hotel_booking.js',
             'hotel_management/static/src/interactions/dynamic_select.js',
             'hotel_management/static/src/interactions/hotel_rooms.js',
+            'hotel_management/static/src/xml/hotel_rooms_snippet.xml',
+            'hotel_management/static/src/interactions/gallery_image_carousel.js',
+            'hotel_management/static/src/xml/hotel_gallery_carousel_snippet.xml',
         ],
     },
 }
