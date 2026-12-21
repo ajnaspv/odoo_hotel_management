@@ -22,15 +22,4 @@
            </div>
        </section>
    </template>
-   <template id="hotel_rooms_snippet" inherit_id="website.snippets"
-             name="Category Highlight Snippet">
-       <xpath expr="//snippets[@id='snippet_groups']" position="inside">
-           <t t-snippet="hotel_management.hotel_rooms_content"
-              t-thumbnail="/hotel_management/static/src/images.jpeg"/>
-       </xpath>
-       <xpath expr="//snippets[@id='snippet_structure']" position="inside">
-           <t t-snippet="hotel_management.hotel_rooms_content"/>
-           <t t-snippet="hotel_management.pre_carousel_content"/>
-       </xpath>
-   </template>
 </odoo>

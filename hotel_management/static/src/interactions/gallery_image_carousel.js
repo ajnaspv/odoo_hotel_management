@@ -8,7 +8,6 @@ export class HotelGallery extends Interaction {
 
     setup() {
         this.pageContainer = document.querySelector(".hotel_gallery_images");
-        const myCarouselElement = document.querySelector('#hotelGalleryImages')
 
     }
 
@@ -16,14 +15,15 @@ export class HotelGallery extends Interaction {
         this.result = await this.waitFor(
             rpc("/get_carousel_images", {})
         )
-        console.log(this.result)
+
     }
 
     start() {
-        const gallery_images = renderToElement("hotel_management.hotel_gallery_images", {
+        // const gallery_images =
+        renderToElement("hotel_management.hotel_gallery_images", {
             result: this.result,
         });
-        this.pageContainer.replaceChildren(gallery_images)
+        // this.el.replaceChildren(gallery_images)
     }
 }
 

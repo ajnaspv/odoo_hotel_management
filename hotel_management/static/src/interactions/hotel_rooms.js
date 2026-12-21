@@ -15,7 +15,6 @@ export class HotelRooms extends Interaction {
         this.result = await this.waitFor(
             rpc("/get_hotel_rooms", {})
         )
-        console.log(this.result)
     }
     start() {
         console.log(this.el)

@@ -29,7 +29,9 @@
                                                        t-out="room.rent"/></b>
                                                </span>/Night
               <h6 class="card-title"><t t-out="'Bed Type: '+ room.bed_type"/></h6>
-              <p class="card-text"><t t-out="'Facilities '+ room.facilities_id"/></p>
+              <t t-if="room.facilities_ids_names !='' ">
+              <p class="card-text"><t t-out="'Facilities: '+ room.facilities_ids_names"/></p>
+              </t>
 
   </div>
 </div>

@@ -2,35 +2,37 @@
 <templates xml:space="preserve">
    <t t-name="hotel_management.hotel_gallery_images">
        <section class="hotel_gallery_images">
-           <div class="container">
-               <div id="hotelGalleryImagesCarousel" class="carousel slide" data-bs-ride="carousel">
-                  <div class="carousel-indicators">
-                    <button type="button" data-bs-target="#hotelGalleryImagesCarousel" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
-                    <button type="button" data-bs-target="#hotelGalleryImagesCarousel" data-bs-slide-to="1" aria-label="Slide 2"></button>
-                    <button type="button" data-bs-target="#hotelGalleryImagesCarousel" data-bs-slide-to="2" aria-label="Slide 3"></button>
-                    <button type="button" data-bs-target="#hotelGalleryImagesCarousel" data-bs-slide-to="3" aria-label="Slide 4"></button>
-                    <button type="button" data-bs-target="#hotelGalleryImagesCarousel" data-bs-slide-to="4" aria-label="Slide 5"></button>
-                    <button type="button" data-bs-target="#hotelGalleryImagesCarousel" data-bs-slide-to="5" aria-label="Slide 6"></button>
-                  </div>
-                  <div class="carousel-inner" data-bs-interval="3000">
-                    <div class="carousel-item active">
-                      <img src="hotel_management/static/src/img/banner6.jpg" class="d-block w-100" alt="..."/>
-                    </div>
+           <div class="container" style="margin-top:20px; margin-bottom:20px;">
+               <div id="hotelGalleryImagesCarousel" class="s_carousel_cards carousel slide" data-bs-ride="carousel" data-bs-interval="3000">
+                  <div class="carousel-inner">
                       <t t-foreach="result.images" t-as="img" t-key="img.id">
-                    <div class="carousel-item" data-bs-interval="3000">
-                      <t t-if="img.image">
-                                   <img t-att-src="'data:image/jpg;base64,' + img.image.content"
+                          <t t-if="result.images[0]==img">
+                              <div class="carousel-item active">
+                                  <img t-att-src="'data:image/jpg;base64,' + img.image.content"
                                         class="d-block w-100"
+                                        style="height: 350px; object-fit: cover;"
                                         t-att-alt="img.sequence or 'Hotel Image'"
                                         loading="lazy"/>
-                               </t>
-                               <t t-else="">
-                                   <img src="/theme_og_store/static/src/img/default_category.svg"
+                              </div>
+                          </t>
+                          <t t-else="">
+                              <div class="carousel-item">
+                                <t t-if="img.image">
+                                   <img t-att-src="'data:image/jpg;base64,' + img.image.content"
                                         class="d-block w-100"
+                                        style="height: 350px; object-fit: cover;"
+                                        t-att-alt="img.sequence or 'Hotel Image'"
+                                        loading="lazy"/>
+                                </t>
+                               <t t-else="">
+                                   <img src="/static/src/img/banner1.jpg"
+                                        class="d-block w-100"
+                                        style="height: 350px; object-fit: cover;"
                                         alt="Default Hotel Image"
                                         loading="lazy"/>
                                </t>
                     </div>
+                          </t>
                       </t>
                   </div>
                   <button class="carousel-control-prev" type="button" data-bs-target="#hotelGalleryImagesCarousel" data-bs-slide="prev">

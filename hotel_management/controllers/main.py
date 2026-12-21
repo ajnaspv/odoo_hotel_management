@@ -75,6 +75,9 @@ class WebsiteHotelBookingForm(http.Controller):
         def get_hotel_rooms(self):
             result = request.env['hotel.rooms'].sudo().search_read(fields=['room_number', 'rent', 'image', 'id', 'facilities_id','bed_type']
             )
+            for room in result:
+                facility_ids = request.env['hotel.rooms.facilities'].sudo().browse(room['facilities_id'])
+                room['facilities_ids_names'] = facility_ids.mapped('name')
             values = {
                 'rooms': result,
             }

@@ -14,7 +14,7 @@ export class HotelBookingInteraction extends Interaction {
         this.facility = document.querySelector('select[name="facility_select"]');
         this.checkInDate = document.querySelector('input[name="check_in"]');
         this.expectedDate = document.querySelector('input[name="expected_days"]');
-        this.errorMsg = document.querySelector('.error_msg');
+        this.errorMsg = document.querySelector('#error_msg');
     }
     // async willStart() {
     //     // Load saved todos from localStorage (or server)
