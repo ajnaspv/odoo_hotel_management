@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="portal_food_order_menus" model="portal.entry">
+        <field name="name">Order Hotel Food</field>
+        <field name="description">Order food on door, you can order and deliver it on your doors.</field>
+        <field name="url">website/hotel/food/order</field>
+        <field name="image" type="bytes" file="hotel_management/static/src/img/food_order_icon.png"/>
+        <field name="is_config_card" eval="True"/>
+        <field name="sequence" eval="20"/>
+    </record>
+</odoo>

@@ -2,8 +2,9 @@
 <templates xml:space="preserve">
    <t t-name="hotel_management.hotel_gallery_images">
        <section class="hotel_gallery_images">
+           <t t-set="uniq" t-value="uniq"/>
            <div class="container" style="margin-top:20px; margin-bottom:20px;">
-               <div id="hotelGalleryImagesCarousel" class="s_carousel_cards carousel slide" data-bs-ride="carousel" data-bs-interval="3000">
+               <div t-attf-id="hotelGalleryImagesCarousel{{uniq}}" class="s_carousel_cards carousel slide" data-bs-ride="carousel" data-bs-interval="3000">
                   <div class="carousel-inner">
                       <t t-foreach="result.images" t-as="img" t-key="img.id">
                           <t t-if="result.images[0]==img">
@@ -35,11 +36,11 @@
                           </t>
                       </t>
                   </div>
-                  <button class="carousel-control-prev" type="button" data-bs-target="#hotelGalleryImagesCarousel" data-bs-slide="prev">
+                  <button class="carousel-control-prev" type="button" t-attf-data-bs-target="#hotelGalleryImagesCarousel{{uniq}}" data-bs-slide="prev">
                     <span class="carousel-control-prev-icon" aria-hidden="true"></span>
                     <span class="visually-hidden">Previous</span>
                   </button>
-                  <button class="carousel-control-next" type="button" data-bs-target="#hotelGalleryImagesCarousel" data-bs-slide="next">
+                  <button class="carousel-control-next" type="button" t-attf-data-bs-target="#hotelGalleryImagesCarousel{{uniq}}" data-bs-slide="next">
                     <span class="carousel-control-next-icon" aria-hidden="true"></span>
                     <span class="visually-hidden">Next</span>
                   </button>

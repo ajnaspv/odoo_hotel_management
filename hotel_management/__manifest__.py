@@ -1,6 +1,6 @@
 {
     'name': "Hotel management",
-    'depends': ['base', 'mail', 'account', 'base_automation', 'website'],
+    'depends': ['base', 'mail', 'account', 'base_automation','portal'],
     'application': True,
     'version': '20.0.1.0.0',
     'author': "Ajnas P V",
@@ -36,6 +36,9 @@
         'views/snippets/hotel_booking_template.xml',
         'views/snippets/dynamic_snippet.xml',
         'views/hotel_gallery_images_views.xml',
+        'views/portal_food_order_menu.xml',
+        'data/data_food_order_portel_menu.xml',
+        'views/web/food_order_views.xml',
 
         'views/hotel_menus.xml',
     ],

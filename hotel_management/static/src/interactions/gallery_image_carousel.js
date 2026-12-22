@@ -19,11 +19,13 @@ export class HotelGallery extends Interaction {
     }
 
     start() {
-        // const gallery_images =
-        renderToElement("hotel_management.hotel_gallery_images", {
+        const uniq = luxon.DateTime.now().ts
+        console.log(uniq)
+        const gallery_images = renderToElement("hotel_management.hotel_gallery_images", {
             result: this.result,
+            uniq: uniq,
         });
-        // this.el.replaceChildren(gallery_images)
+        this.el.replaceChildren(gallery_images)
     }
 }
 

@@ -58,7 +58,6 @@ class WebsiteHotelBookingForm(http.Controller):
 
     @http.route(['/website/hotelbooking/create'],  type='jsonrpc', auth='public', website=True)
     def create_customer(self, data):
-        print(data)
         facility_ids = data['facility_ids']
         facility_ids = list(map(int, facility_ids)) if facility_ids else []
         request.env['hotel.accommodation'].sudo().create({
@@ -70,26 +69,31 @@ class WebsiteHotelBookingForm(http.Controller):
             'state': 'draft',
         })
 
-    class WebsiteRooms(http.Controller):
-        @http.route('/get_hotel_rooms',type='jsonrpc', auth='public', website=True)
-        def get_hotel_rooms(self):
-            result = request.env['hotel.rooms'].sudo().search_read(fields=['room_number', 'rent', 'image', 'id', 'facilities_id','bed_type']
-            )
-            for room in result:
-                facility_ids = request.env['hotel.rooms.facilities'].sudo().browse(room['facilities_id'])
-                room['facilities_ids_names'] = facility_ids.mapped('name')
-            values = {
-                'rooms': result,
-            }
-            return values
+class WebsiteRooms(http.Controller):
+    @http.route('/get_hotel_rooms',type='jsonrpc', auth='public', website=True)
+    def get_hotel_rooms(self):
+        result = request.env['hotel.rooms'].sudo().search_read(fields=['room_number', 'rent', 'image', 'id', 'facilities_id','bed_type'])
+        for room in result:
+            facility_ids = request.env['hotel.rooms.facilities'].sudo().browse(room['facilities_id'])
+            room['facilities_ids_names'] = facility_ids.mapped('name')
+        values = {
+            'rooms': result,
+           }
+        return values
 
-    class WebsiteRooms(http.Controller):
-        @http.route('/get_carousel_images',type='jsonrpc', auth='public', website=True)
-        def get_carousel_images(self):
-            result = request.env['hotel.gallery.images'].sudo().search_read(fields=['sequence', 'image']
-            )
-            values = {
-                'images': result,
-            }
-            return values
+class WebsiteRooms(http.Controller):
+    @http.route('/get_carousel_images',type='jsonrpc', auth='public', website=True)
+    def get_carousel_images(self):
+        result = request.env['hotel.gallery.images'].sudo().search_read(fields=['sequence', 'image']
+        )
+        values = {
+            'images': result,
+        }
+        return values
+
+class WebsiteFoodOrder(http.Controller):
+
+    @http.route(['/website/hotel/food/order'], type='http', auth="public", website=True)
+    def hotel_food_order(self, **kw):
+        return request.render('hotel_management.hotel_website_food_order')
 
