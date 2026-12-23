@@ -49,4 +49,4 @@ export class HotelBookingInteraction extends Interaction {
     //     this.saveTodos();
     // }
 }
-registry.category("public.interactions").add("hotel_management.hotel_booking", HotelBookingInteraction);
+registry.category("public.interactions").add("hotel_website.hotel_booking", HotelBookingInteraction);

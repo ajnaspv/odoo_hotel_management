@@ -18,7 +18,7 @@ export class HotelRooms extends Interaction {
     }
     start() {
         console.log(this.el)
-        const room_page = renderToElement("hotel_management.hotel_rooms_list", {
+        const room_page = renderToElement("hotel_website.hotel_rooms_list", {
             result:this.result,
         });
         this.formContainer.replaceChildren(room_page)
@@ -26,4 +26,4 @@ export class HotelRooms extends Interaction {
 }
 registry
     .category("public.interactions")
-    .add("hotel_management.hotel_rooms", HotelRooms);
+    .add("hotel_website.hotel_rooms", HotelRooms);

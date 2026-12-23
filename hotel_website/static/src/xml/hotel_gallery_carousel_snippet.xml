@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <templates xml:space="preserve">
-   <t t-name="hotel_management.hotel_gallery_images">
+   <t t-name="hotel_website.hotel_gallery_images">
        <section class="hotel_gallery_images">
            <t t-set="uniq" t-value="uniq"/>
            <div class="container" style="margin-top:20px; margin-bottom:20px;">

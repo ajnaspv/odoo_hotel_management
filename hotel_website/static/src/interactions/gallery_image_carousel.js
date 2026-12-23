@@ -21,7 +21,7 @@ export class HotelGallery extends Interaction {
     start() {
         const uniq = luxon.DateTime.now().ts
         console.log(uniq)
-        const gallery_images = renderToElement("hotel_management.hotel_gallery_images", {
+        const gallery_images = renderToElement("hotel_website.hotel_gallery_images", {
             result: this.result,
             uniq: uniq,
         });
@@ -31,4 +31,4 @@ export class HotelGallery extends Interaction {
 
 registry
     .category("public.interactions")
-    .add("hotel_management.gallery_image_carousel", HotelGallery);
+    .add("hotel_website.gallery_image_carousel", HotelGallery);

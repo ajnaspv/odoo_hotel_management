@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <template id="hotel_website_food_order" name="Hotel Website Food Order">
+        <t t-call="website.layout">
+            <div id="wrap" class="oe_structure">
+                <div class="container d-flex justify-content-between">
+                    <div class="row food_items" style="margin-top:20px;">
+                        <t t-foreach="values" t-as="food">
+                            <div class="col-sm" style="margin-bottom:20px;">
+                                <div class="card" style="width: 18rem;">
+                                    <t t-if="food.image">
+                                        <span t-field="food.image" t-options="{'widget':'image'}">
+                                        </span>
+                                    </t>
+                                    <div class="card-body">
+                                        <h5 class="card-title">
+                                            <t t-out="food.name"/>
+                                        </h5>
+                                        <span class="ref-prdt-offer-price" data-oe-type="monetary"
+                                              data-oe-expression="food.price">$
+                                            <b>
+                                                <span
+                                                        class="oe_currency_value"
+                                                        t-out="food.price"/>
+                                            </b>
+                                        </span>
+                                        <br></br>
+                                        <t t-if="food.category_id !='' ">
+                                            <p class="card-text">
+                                                <t t-out="food.category_id.name"/>
+                                            </p>
+                                        </t>
+                                        <button class="btn btn-primary add-to-cart-btn">Add to Cart</button>
+
+                                    </div>
+                                </div>
+                            </div>
+                        </t>
+                    </div>
+                    <div>
+
+                    </div>
+
+                </div>
+            </div>
+        <section class="h-100">
+  <div class="container h-100 py-5">
+    <div class="row d-flex justify-content-center align-items-center h-100">
+      <div class="col-10">
+        <div class="card rounded-3 mb-4">
+          <div class="card-body p-4">
+            <div class="row d-flex justify-content-between align-items-center">
+              <div class="col-md-2 col-lg-2 col-xl-2">
+                <img
+                  src="https://mdbcdn.b-cdn.net/img/Photos/new-templates/bootstrap-shopping-carts/img1.webp"
+                  class="img-fluid rounded-3" alt="Cotton T-shirt"/>
+              </div>
+              <div class="col-md-3 col-lg-3 col-xl-3">
+                <p class="lead fw-normal mb-2">Basic T-shirt</p>
+                <p><span class="text-muted">Size: </span>M <span class="text-muted">Color: </span>Grey</p>
+              </div>
+              <div class="col-md-3 col-lg-2 col-xl-2 offset-lg-1">
+                <h5 class="mb-0">$499.00</h5>
+              </div>
+              <div class="col-md-1 col-lg-1 col-xl-1 text-end">
+                <a href="#!" class="text-danger"><i class="fas fa-trash fa-lg"></i></a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+        </t>
+    </template>
+</odoo>
