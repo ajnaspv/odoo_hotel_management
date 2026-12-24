@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo noupdate="1">
+    <record id="demo_room_1" model="hotel.rooms">
+        <field name="room_number">101</field>
+        <field name="bed_type">single</field>
+        <field name="image" type="bytes" file="hotel_management/static/src/img/room1.jpg"/>
+        <field name="rent">500</field>
+        <field name="state">available</field>
+    </record>
+
+    <record id="demo_room_2" model="hotel.rooms">
+        <field name="room_number">102</field>
+        <field name="bed_type">single</field>
+        <field name="image" type="bytes" file="hotel_management/static/src/img/room2.jpg"/>
+        <field name="rent">500</field>
+        <field name="state">available</field>
+    </record>
+
+    <record id="demo_room_3" model="hotel.rooms">
+        <field name="room_number">103</field>
+        <field name="bed_type">double</field>
+        <field name="image" type="bytes" file="hotel_management/static/src/img/room3.jpg"/>
+        <field name="rent">1500</field>
+        <field name="state">available</field>
+    </record>
+
+    <record id="demo_room_4" model="hotel.rooms">
+        <field name="room_number">104</field>
+        <field name="bed_type">dormitory</field>
+        <field name="image" type="bytes" file="hotel_management/static/src/img/room4.jpg"/>
+        <field name="rent">200</field>
+        <field name="state">available</field>
+    </record>
+
+    <record id="demo_room_5" model="hotel.rooms">
+        <field name="room_number">105</field>
+        <field name="bed_type">single</field>
+        <field name="image" type="bytes" file="hotel_management/static/src/img/room5.jpg"/>
+        <field name="rent">800</field>
+        <field name="state">available</field>
+    </record>
+</odoo>
