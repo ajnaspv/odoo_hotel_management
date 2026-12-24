@@ -2,57 +2,62 @@
 <odoo>
     <template id="hotel_website_food_order" name="Hotel Website Food Order">
         <t t-call="website.layout">
-            <div id="wrap" class="oe_structure food_order_page">
-                <div class="container d-flex justify-content-between">
-                    <div class="row food_items" style="margin-top:20px;">
-                        <t t-foreach="values" t-as="food">
-                            <div class="col-sm" style="margin-bottom:20px;">
-                                <div class="card food-card" style="width: 18rem;">
-                                    <t t-if="food.image" t-att-data-food-id="food.id"
-                                       t-att-data-food-name="food.name"
-                                       t-att-data-food-price="food.price">
-                                        <span class="food-image" t-field="food.image" t-options="{'widget':'image'}">
-                                        </span>
-                                    </t>
-                                    <div class="card-body">
-                                        <h5 class="card-title food-name">
-                                            <t t-out="food.name"/>
-                                        </h5>
-                                        <span class="ref-prdt-offer-price" data-oe-type="monetary"
-                                              data-oe-expression="food.price">$
-                                            <b>
-                                                <span
-                                                        class="oe_currency_value food-price"
-                                                        t-out="food.price"/>
-                                            </b>
-                                        </span>
-                                        <br></br>
-                                        <t t-if="food.category_id !='' ">
-                                            <p class="card-text food-category">
-                                                <t t-out="food.category_id.name"/>
-                                            </p>
+            <div class="food_order_page">
+                <div id="wrap" class="oe_structure">
+                    <div class="container d-flex justify-content-between">
+                        <div class="row food_items" style="margin-top:20px;">
+                            <t t-foreach="values" t-as="food">
+                                <div class="col-sm" style="margin-bottom:20px;">
+                                    <div class="card food-card" style="width: 18rem;">
+                                        <t t-if="food.image" t-att-data-food-id="food.id"
+                                           t-att-data-food-name="food.name"
+                                           t-att-data-food-price="food.price">
+                                            <span class="food-image" t-field="food.image"
+                                                  t-options="{'widget':'image'}">
+                                            </span>
                                         </t>
-                                        <button class="btn btn-primary add-to-cart-btn">Add to Cart</button>
+                                        <div class="card-body">
+                                            <h5 class="card-title food-name">
+                                                <t t-out="food.name"/>
+                                            </h5>
+                                            <input type="hidden" t-att-value="food.id" id="food_id"/>
+                                            <span class="ref-prdt-offer-price" data-oe-type="monetary"
+                                                  data-oe-expression="food.price">$
+                                                <b>
+                                                    <span
+                                                            class="oe_currency_value food-price"
+                                                            t-out="food.price"/>
+                                                </b>
+                                            </span>
+                                            <br></br>
+                                            <t t-if="food.category_id !='' ">
+                                                <p class="card-text food-category">
+                                                    <t t-out="food.category_id.name"/>
+                                                </p>
+                                            </t>
+                                            <button class="btn btn-primary add-to-cart-btn">Add to Cart</button>
+                                        </div>
                                     </div>
                                 </div>
-                            </div>
-                        </t>
-                    </div>
-                    <div>
+                            </t>
+                        </div>
+                        <div>
+
+                        </div>
 
                     </div>
-
                 </div>
-            </div>
-            <section class="h-100">
-                <div class="container h-100 py-5 food-cart">
-                    <div class="row d-flex justify-content-center align-items-center h-100">
-                        <div class="col-10 cart-page">
-                            
+                <section class="h-100">
+                    <div class="container h-100 py-5 food-cart">
+                        <div class="row d-flex justify-content-center align-items-center h-100">
+                            <div class="col-10 cart-page">
+
+                            </div>
+                            <button class="btn btn-primary w-25 place-order-btn">Place Order</button>
                         </div>
                     </div>
-                </div>
-            </section>
+                </section>
+            </div>
         </t>
     </template>
 </odoo>
